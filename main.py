@@ -1,8 +1,5 @@
-from ui.consolemenu import ConsoleMenu
+from core.application_manager import ApplicationManager
 
-menu = ConsoleMenu()
-menu.inicialization_display()
-menu.display_menu()
 
-option = menu.get_option()
-menu.execute_option(option)
+credential = ApplicationManager.start_vault()
+

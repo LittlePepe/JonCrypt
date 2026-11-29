@@ -6,3 +6,4 @@ joncrypt.db
 /data/*.svault
 /data/*.svault.bak
 /data/*.svault.tmp
+*.pyc

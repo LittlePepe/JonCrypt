@@ -9,19 +9,20 @@ from ui.consolemenu import ConsoleMenu
 
 class ApplicationManager:
 
+    @staticmethod
     def start_vault():
         repository = SvaultRepository("data/joncrypt.svault")
 
-        menu = ConsoleMenu()
-        menu.inicialization_display()
+        # Inicialização
+        ConsoleMenu.display_banner()
 
-        master_key = menu.get_masterkey()
+        master_key = ValidationManager.get_masterkey()
 
-        vault = VaultManager(master_key, repository)
+        vault = VaultManager(repository)
         validation_vault = ValidationManager(vault)
 
         try:
-            dek, header, payload = validation_vault.validate_vault()
+            dek, header, payload = validation_vault.validate_vault(master_key)
 
         except VaultError as erro:
             print(f"Não foi possível abrir o cofre: {erro}")
@@ -29,10 +30,12 @@ class ApplicationManager:
 
         credential_manager = credentialManager(dek=dek, header=header, payload=payload, repository=repository)
 
-        # Testar gravação de uma credencial
-        credential_manager.add_credential("https://www.exemplo.com", "SenhaSite123!")
+        credential_session = ConsoleMenu(credential_manager)
+        credential_session.option_menu()
 
-        # Testar leitura de uma credencial
-        print(credential_manager.payload.entries)
+
+
+
+
 
     

@@ -30,7 +30,8 @@ class credentialManager:
         for credential in self.payload.entries:
             if credential.id == credential_id:
                 return credential
-        return None
+
+        print("Credential ID not found.")
 
     def update_password(self, credential_id: int, new_password: str) -> CredentialEntry:
         for index, credential in enumerate(self.payload.entries):
